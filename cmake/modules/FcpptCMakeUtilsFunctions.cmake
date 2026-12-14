@@ -44,7 +44,9 @@ function(fcppt_utils_add_source_groups all_files)
 
     string(REPLACE "/" "\\" GROUPFOLDER "${REL_PATH}")
 
-    source_group(${GROUPFOLDER} FILES ${cur_file})
+    if(NOT "${GROUPFOLDER}" STREQUAL "")
+         source_group(${GROUPFOLDER} FILES ${cur_file})
+    endif()
   endforeach()
 
   if(FCPPT_UTILS_BUILD_HEADERS)
@@ -85,7 +87,9 @@ function(fcppt_utils_append_source_dir_and_make_groups files result)
 
     string(REPLACE "/" "\\" GROUPFOLDER "${REL_PATH}")
 
-    source_group(${GROUPFOLDER} FILES ${whole_file})
+    if(NOT "${GROUPFOLDER}" STREQUAL "")
+        source_group(${GROUPFOLDER} FILES ${whole_file})
+    endif()
 
     list(APPEND temp_result ${whole_file})
   endforeach()
