@@ -7,7 +7,7 @@
 
 <ul>
 
-<li>Fixed an issue with <code>CMake-3.5</code>
+<li>Fixed an issue with <code>CMake-4.5</code>
 where <code>fcppt_utils_add_source_groups</code> and <code>fcppt_utils_append_source_dir_and_make_groups</code>
 would try to add empty source groups for files that are in the root path.</li>
 
