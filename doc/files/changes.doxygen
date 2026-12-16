@@ -1,6 +1,18 @@
 /**
 \page changes Changes
 
+\section changes_changes_to_522 5.2.2
+
+\subsection changes_bugfixes_to_522 Bugfixes
+
+<ul>
+
+<li>Fixed an issue with <code>CMake-3.5</code>
+where <code>fcppt_utils_add_source_groups</code> and <code>fcppt_utils_append_source_dir_and_make_groups</code>
+would try to add empty source groups for files that are in the root path.</li>
+
+</ul>
+
 \section changes_changes_to_521 5.2.1
 
 <ul>
