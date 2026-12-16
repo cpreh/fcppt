@@ -17,7 +17,7 @@
     in
     {
       packages.${system} = {
-        fcppt-clang21 = buildenv { stdenv = pkgs.llvmPackages_21.stdenv; };
+        fcppt-clang22 = buildenv { stdenv = pkgs.llvmPackages_22.stdenv; };
         fcppt-gcc15 = buildenv { stdenv = pkgs.gcc15Stdenv; };
       };
     };

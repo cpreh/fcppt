@@ -60,7 +60,7 @@ The following platforms are tested by us:
 	<li>gcc-16.2 (Gentoo Linux and MinGW)</li>
 	<li>gcc-15.3 (NixOS)</li>
 	<li>clang-23.1.5 (Gentoo Linux)</li>
-	<li>clang-21.1.8 (NixOS)</li>
+	<li>clang-22.1.8 (NixOS)</li>
 	<li>VC++-14.51</li>
 </ul>
 
@@ -172,6 +172,6 @@ will then point to <code>fcppt_core_static</code> instead of <code>fcppt_core</c
 The <code>flake.nix</code> currently has two packages for <code>x86_64-linux</code>:
 <ul>
 <li><code>fcppt-gcc15</code> and</li>
-<li><code>fcppt-clang21</code>.</li>
+<li><code>fcppt-clang22</code>.</li>
 </ul>
 */
