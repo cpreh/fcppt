@@ -31,17 +31,16 @@ template <typename Source, fcppt::container::grid::size_type Size>
 fcppt::container::grid::sup<Source, Size> clamped_sup(
     fcppt::container::grid::pos<Source, Size> const _pos,
     fcppt::container::grid::dim<Source, Size> const _size)
+  requires std::is_unsigned_v<Source>
 {
-  static_assert(std::is_unsigned_v<Source>, "Source must be unsigned");
-
   return fcppt::container::grid::sup<Source, Size>(
       fcppt::math::vector::init<fcppt::container::grid::pos<Source, Size>>(
-          [&_pos, &_size]<fcppt::math::size_type Index>(fcppt::math::size_constant<Index>) {
+          [&_pos, &_size]<fcppt::math::size_type Index>(fcppt::math::size_constant<Index>)
+          {
             return std::min(
                 fcppt::math::vector::at<Index>(_pos), fcppt::math::dim::at<Index>(_size));
           }));
 }
-
 }
 
 #endif

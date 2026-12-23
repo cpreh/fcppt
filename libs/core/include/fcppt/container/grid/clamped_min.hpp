@@ -30,9 +30,8 @@ namespace fcppt::container::grid
 template <typename Source, fcppt::container::grid::size_type Size>
 fcppt::container::grid::min<std::make_unsigned_t<Source>, Size>
 clamped_min(fcppt::container::grid::pos<Source, Size> const _pos)
+  requires std::is_signed_v<Source>
 {
-  static_assert(std::is_signed_v<Source>, "Source must be signed");
-
   using dest_type = std::make_unsigned_t<Source>;
 
   return fcppt::container::grid::min<dest_type, Size>(
@@ -42,7 +41,6 @@ clamped_min(fcppt::container::grid::pos<Source, Size> const _pos)
                 std::max(fcppt::math::vector::at<Index>(_pos), fcppt::literal<Source>(0)));
           }));
 }
-
 }
 
 #endif

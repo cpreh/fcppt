@@ -28,10 +28,8 @@ container where this object resides.
 */
 template <typename T>
 fcppt::optional::object<fcppt::container::to_iterator_type<T>> child_position(T &_parent, T &_child)
+requires fcppt::container::tree::is_object<std::remove_const_t<T>>::value
 {
-  static_assert(
-      fcppt::container::tree::is_object<std::remove_const_t<T>>::value, "T must be a tree");
-
   return fcppt::algorithm::find_if_opt(_parent, [&_child](T &_tree) { return &_child == &_tree; });
 }
 

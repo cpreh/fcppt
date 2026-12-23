@@ -17,14 +17,10 @@ namespace fcppt::math::detail
 template <fcppt::math::size_type N, typename T>
 // NOLINTNEXTLINE(cppcoreguidelines-missing-std-forward)
 inline fcppt::container::to_reference_type<std::remove_reference_t<T>> checked_access(T &&_value)
+  requires(N < std::remove_reference_t<T>::static_size::value)
 {
-  using static_size = std::remove_reference_t<T>::static_size;
-
-  static_assert(N < static_size::value, "Out of bounds access to a math type");
-
   return _value.get_unsafe(N);
 }
-
 }
 
 #endif

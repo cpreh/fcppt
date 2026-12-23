@@ -47,38 +47,26 @@ inline auto strong_typedef_apply(
             fcppt::move_if_rvalue<StrongTypedef1>(_strong_typedef1.get()),
             fcppt::move_if_rvalue<StrongTypedefs>(_strong_typedefs.get())...)),
         fcppt::strong_typedef_tag<std::remove_cvref_t<StrongTypedef1>>>
-{
-  using strong_typedef1 = std::remove_cvref_t<StrongTypedef1>;
-
-  static_assert(
-      fcppt::is_strong_typedef<strong_typedef1>::value, "StrongTypedef1 must be a strong typedef");
-
-  using strong_typedefs = fcppt::mpl::list::object<std::remove_cvref_t<StrongTypedefs>...>;
-
-  using input_tag = fcppt::strong_typedef_tag<strong_typedef1>;
-
-  static_assert(
-      fcppt::mpl::list::all_of<strong_typedefs, fcppt::mpl::lambda<fcppt::is_strong_typedef>>::value,
-      "StrongTypedefs must all be strong typedefs");
-
-  static_assert(
+  requires(
+      fcppt::is_strong_typedef<std::remove_cvref_t<StrongTypedef1>>::value &&
       fcppt::mpl::list::all_of<
-          strong_typedefs,
+          fcppt::mpl::list::object<std::remove_cvref_t<StrongTypedefs>...>,
+          fcppt::mpl::lambda<fcppt::is_strong_typedef>>::value &&
+      fcppt::mpl::list::all_of<
+          fcppt::mpl::list::object<std::remove_cvref_t<StrongTypedefs>...>,
           fcppt::mpl::bind<
               fcppt::mpl::lambda<std::is_same>,
-              fcppt::mpl::constant<input_tag>,
-              fcppt::mpl::lambda<fcppt::strong_typedef_tag>>>::value,
-      "All strong typedefs must have the same tag type");
-
+              fcppt::mpl::constant<fcppt::strong_typedef_tag<StrongTypedef1>>,
+              fcppt::mpl::lambda<fcppt::strong_typedef_tag>>>::value)
+{
   return fcppt::strong_typedef<
       decltype(_function(
           fcppt::move_if_rvalue<StrongTypedef1>(_strong_typedef1.get()),
           fcppt::move_if_rvalue<StrongTypedefs>(_strong_typedefs.get())...)),
-      input_tag>(_function(
+      fcppt::strong_typedef_tag<StrongTypedef1>>(_function(
       fcppt::move_if_rvalue<StrongTypedef1>(_strong_typedef1.get()),
       fcppt::move_if_rvalue<StrongTypedefs>(_strong_typedefs.get())...));
 }
-
 }
 
 #endif

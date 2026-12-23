@@ -39,9 +39,9 @@ fcppt::container::grid::object<T, N, A>::object(dim const &_size, value_type con
 template <typename T, fcppt::container::grid::size_type N, typename A>
 template <typename Function>
 fcppt::container::grid::object<T, N, A>::object(dim const &_size, Function const &_function)
-    : container_(fcppt::algorithm::map<container>(
-          fcppt::container::grid::make_pos_range(_size), _function)),
-      size_(_size)
+    : container_{fcppt::algorithm::map<container>(
+          fcppt::container::grid::make_pos_range(_size), _function)},
+      size_{_size}
 {
 }
 
@@ -49,27 +49,19 @@ template <typename T, fcppt::container::grid::size_type N, typename A>
 template <typename Arg1, typename... Args>
 fcppt::container::grid::object<T, N, A>::object(Arg1 &&_arg1, Args &&..._args)
   requires(std::conjunction_v<
-              fcppt::container::grid::is_static_row<Arg1>,
-              fcppt::container::grid::is_static_row<Args>...>)
-    : container_(fcppt::algorithm::map<container>(
+               fcppt::container::grid::is_static_row<Arg1>,
+               fcppt::container::grid::is_static_row<Args>...> &&
+           std::conjunction_v<std::is_same<
+               fcppt::array::size<std::remove_cvref_t<Arg1>>,
+               fcppt::array::size<std::remove_cvref_t<Args>>>...> &&
+           std::conjunction_v<
+               std::is_same<T, fcppt::type_traits::value_type<std::remove_cvref_t<Arg1>>>,
+               std::is_same<T, fcppt::type_traits::value_type<std::remove_cvref_t<Args>>>...>)
+    : container_{fcppt::algorithm::map<container>(
           fcppt::array::join(std::forward<Arg1>(_arg1), std::forward<Args>(_args)...),
-          [](auto &&_value) { return std::forward<decltype(_value)>(_value); })),
-      size_(fcppt::array::size<std::remove_cvref_t<Arg1>>::value, sizeof...(Args) + 1U)
+          [](auto &&_value) { return std::forward<decltype(_value)>(_value); })},
+      size_{fcppt::array::size<std::remove_cvref_t<Arg1>>::value, sizeof...(Args) + 1U}
 {
-  static_assert(
-      std::conjunction_v<std::is_same<
-          fcppt::array::size<std::remove_cvref_t<Arg1>>,
-          fcppt::array::size<std::remove_cvref_t<Args>>>...>,
-      "All rows must have the size size");
-
-  static_assert(
-      std::conjunction_v<
-          std::
-              is_same<T, fcppt::type_traits::value_type<std::remove_cvref_t<Arg1>>>,
-          std::is_same<
-              T,
-              fcppt::type_traits::value_type<std::remove_cvref_t<Args>>>...>,
-      "All rows must have value_type T");
 }
 
 template <typename T, fcppt::container::grid::size_type N, typename A>
@@ -79,7 +71,7 @@ template <typename T, fcppt::container::grid::size_type N, typename A>
 fcppt::container::grid::object<T, N, A>::object(object &&_other) noexcept(
     // NOLINTNEXTLINE(cppcoreguidelines-noexcept-move-operations,hicpp-noexcept-move,performance-noexcept-move-constructor)
     std::is_nothrow_move_constructible_v<T>)
-    : container_(std::move(_other.container_)), size_(std::move(_other.size_))
+    : container_{std::move(_other.container_)}, size_{std::move(_other.size_)}
 {
 }
 

@@ -6,12 +6,14 @@
 #ifndef FCPPT_CONTAINER_GRID_OBJECT_DECL_HPP_INCLUDED
 #define FCPPT_CONTAINER_GRID_OBJECT_DECL_HPP_INCLUDED
 
+#include <fcppt/array/size.hpp>
 #include <fcppt/container/grid/dim_fwd.hpp>
 #include <fcppt/container/grid/is_static_row.hpp>
 #include <fcppt/container/grid/object_fwd.hpp> // IWYU pragma: keep
 #include <fcppt/container/grid/pos_fwd.hpp>
 #include <fcppt/container/grid/size_type.hpp>
 #include <fcppt/math/dim/object_decl.hpp> // IWYU pragma: keep
+#include <fcppt/type_traits/value_type.hpp>
 #include <fcppt/config/external_begin.hpp>
 #include <type_traits>
 #include <vector>
@@ -102,9 +104,16 @@ public:
   */
   template <typename Arg1, typename... Args>
   explicit object(Arg1 &&, Args &&...)
-    requires(std::conjunction_v<
-             fcppt::container::grid::is_static_row<Arg1>,
-             fcppt::container::grid::is_static_row<Args>...>);
+    requires(
+        std::conjunction_v<
+            fcppt::container::grid::is_static_row<Arg1>,
+            fcppt::container::grid::is_static_row<Args>...> &&
+        std::conjunction_v<std::is_same<
+            fcppt::array::size<std::remove_cvref_t<Arg1>>,
+            fcppt::array::size<std::remove_cvref_t<Args>>>...> &&
+        std::conjunction_v<
+            std::is_same<T, fcppt::type_traits::value_type<std::remove_cvref_t<Arg1>>>,
+            std::is_same<T, fcppt::type_traits::value_type<std::remove_cvref_t<Args>>>...>);
 
   object(object const &);
 

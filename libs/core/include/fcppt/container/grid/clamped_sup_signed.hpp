@@ -33,11 +33,8 @@ template <typename Dest, typename Source, fcppt::container::grid::size_type Size
 fcppt::container::grid::sup<Dest, Size> clamped_sup_signed(
     fcppt::container::grid::pos<Source, Size> const _pos,
     fcppt::container::grid::dim<Dest, Size> const _size)
+  requires(std::is_signed_v<Source> && std::is_unsigned_v<Dest>)
 {
-  static_assert(std::is_signed_v<Source>, "Source must be signed");
-
-  static_assert(std::is_unsigned_v<Dest>, "Dest must be unsigned");
-
   return fcppt::container::grid::sup<Dest, Size>(
       fcppt::math::vector::init<fcppt::container::grid::pos<Dest, Size>>(
           [&_pos, &_size]<fcppt::math::size_type Index>(fcppt::math::size_constant<Index>)
