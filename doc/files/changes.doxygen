@@ -1,6 +1,26 @@
 /**
 \page changes Changes
 
+\section changes_changes_to_530 5.3.0
+
+\subsection changes_removed_functionality_to_530 Removed functionality
+
+<ul>
+
+<li>\ref fcpptboost
+	<ul>
+	<li>Removed <code>fcppt::format</code>. Use <code>std::format</code> instead.
+	</ul>
+</li>
+
+<li>\ref fcpptvarious
+	<ul>
+	<li>Removed <code>fcppt::identity</code>. Use <code>std::identity</code> instead.
+	</ul>
+</li>
+
+</ul>
+
 \section changes_changes_to_522 5.2.2
 
 \subsection changes_bugfixes_to_522 Bugfixes
