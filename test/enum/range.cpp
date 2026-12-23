@@ -3,7 +3,6 @@
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
 
-#include <fcppt/identity.hpp>
 #include <fcppt/algorithm/map.hpp>
 #include <fcppt/catch/begin.hpp>
 #include <fcppt/catch/end.hpp>
@@ -15,6 +14,7 @@
 #include <fcppt/config/external_begin.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <cstdint>
+#include <functional>
 #include <vector>
 #include <fcppt/config/external_end.hpp>
 
@@ -35,7 +35,7 @@ using enum_vector = std::vector<test_enum>;
 
 enum_vector copy_range(fcppt::enum_::range<test_enum> const _range)
 {
-  return fcppt::algorithm::map<enum_vector>(_range, fcppt::identity{});
+  return fcppt::algorithm::map<enum_vector>(_range, std::identity{});
 }
 }
 

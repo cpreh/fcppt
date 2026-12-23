@@ -4,7 +4,6 @@
 //          http://www.boost.org/LICENSE_1_0.txt)
 
 #include <fcppt/declare_strong_typedef.hpp>
-#include <fcppt/identity.hpp>
 #include <fcppt/int_iterator_impl.hpp>
 #include <fcppt/int_range_impl.hpp>
 #include <fcppt/make_int_range.hpp>
@@ -18,6 +17,7 @@
 #include <fcppt/type_iso/strong_typedef.hpp> // IWYU pragma: keep
 #include <fcppt/config/external_begin.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <functional>
 #include <iterator>
 #include <type_traits>
 #include <vector>
@@ -38,7 +38,7 @@ std::vector<Int> copy_range(fcppt::int_range<Int> const _range)
 {
   check_category<decltype(_range.begin())>();
 
-  return fcppt::algorithm::map<std::vector<Int>>(_range, fcppt::identity{});
+  return fcppt::algorithm::map<std::vector<Int>>(_range, std::identity{});
 }
 
 FCPPT_DECLARE_STRONG_TYPEDEF(int, strong_int);

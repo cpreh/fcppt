@@ -7,7 +7,6 @@
 #define FCPPT_EITHER_APPLY_HPP_INCLUDED
 
 #include <fcppt/absurd.hpp>
-#include <fcppt/identity.hpp>
 #include <fcppt/move_if_rvalue.hpp>
 #include <fcppt/algorithm/all_of.hpp>
 #include <fcppt/algorithm/find_if_opt.hpp>
@@ -24,6 +23,7 @@
 #include <fcppt/preprocessor/push_warning.hpp>
 #include <fcppt/config/external_begin.hpp>
 #include <cstddef>
+#include <functional>
 #include <type_traits>
 #include <utility>
 #include <fcppt/config/external_end.hpp>
@@ -79,7 +79,7 @@ apply(Function const &_function, Either1 &&_either1, Eithers &&..._eithers) requ
   return fcppt::algorithm::all_of(
              fcppt::array::object<bool, num_eithers>{
                  _either1.has_success(), _eithers.has_success()...},
-             fcppt::identity{})
+             std::identity{})
              ? result_type(_function(
                    fcppt::move_if_rvalue<Either1>(_either1.get_success_unsafe()),
                    fcppt::move_if_rvalue<Eithers>(_eithers.get_success_unsafe())...))

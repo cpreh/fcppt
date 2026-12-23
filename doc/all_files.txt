@@ -637,7 +637,6 @@ libs/core/include/fcppt/function_impl.hpp
 libs/core/include/fcppt/getenv.hpp
 libs/core/include/fcppt/hash_combine.hpp
 libs/core/include/fcppt/hash.hpp
-libs/core/include/fcppt/identity.hpp
 libs/core/include/fcppt/indent/extra.hpp
 libs/core/include/fcppt/indent/level.hpp
 libs/core/include/fcppt/indent/print.hpp

@@ -3127,7 +3127,7 @@ for them.</li>
 	<ul>
 	<li>Added #fcppt::const_  which is the const
 	function.</li>
-	<li>Added #fcppt::identity  which is the identity
+	<li>Added <code>fcppt::identity</code> which is the identity
 	function.</li>
 	<li>Added #fcppt::move_if_rvalue  which is similar to
 	<code>std::foward</code> but works on two types.</li>
